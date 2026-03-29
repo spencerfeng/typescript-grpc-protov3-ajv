@@ -1,0 +1,220 @@
+{
+  "proto.HelloRequest": {
+    "type": "object",
+    "properties": {
+      "firstName": {
+        "type": "string"
+      },
+      "lastName": {
+        "type": "string"
+      }
+    }
+  },
+  "proto.HelloResponse": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": "string"
+      },
+      "fullName": {
+        "type": "string"
+      },
+      "profile": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string"
+          },
+          "address": {
+            "type": "object",
+            "properties": {
+              "street": {
+                "type": "string"
+              },
+              "city": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string"
+              },
+              "country": {
+                "type": "string"
+              },
+              "postalCode": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "street",
+              "city",
+              "state",
+              "country",
+              "postalCode"
+            ]
+          },
+          "contactInfo": {
+            "type": "object",
+            "properties": {
+              "email": {
+                "type": "string"
+              },
+              "phone": {
+                "type": "string"
+              },
+              "alternateEmails": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "email",
+              "phone"
+            ]
+          },
+          "socialLinks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "platform": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "followerCount": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "platform",
+                "url"
+              ]
+            }
+          },
+          "interests": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "userId",
+          "displayName",
+          "avatarUrl",
+          "address",
+          "contactInfo"
+        ]
+      },
+      "metadata": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string"
+          },
+          "timestampMs": {
+            "type": "integer"
+          },
+          "serverVersion": {
+            "type": "string"
+          },
+          "processingTimeMs": {
+            "type": "integer"
+          },
+          "featureFlags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "requestId",
+          "serverVersion"
+        ]
+      },
+      "stats": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "value": {
+              "type": "number"
+            },
+            "unit": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "unit"
+          ]
+        }
+      },
+      "relatedUsers": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "userId": {
+              "type": "string"
+            },
+            "fullName": {
+              "type": "string"
+            },
+            "relationship": {
+              "type": "string"
+            },
+            "affinityScore": {
+              "type": "number"
+            },
+            "sharedInterests": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "userId",
+            "fullName",
+            "relationship"
+          ]
+        }
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "greetingCount": {
+        "type": "integer"
+      },
+      "isPremiumUser": {
+        "type": "boolean"
+      },
+      "confidenceScore": {
+        "type": "number"
+      }
+    },
+    "required": [
+      "message",
+      "fullName",
+      "profile",
+      "metadata"
+    ]
+  }
+}

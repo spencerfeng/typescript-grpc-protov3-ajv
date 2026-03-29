@@ -1,0 +1,21 @@
+{
+  "name": "typescript-grpc-protov3-ajv",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tsc",
+    "start": "ts-node src/index.ts",
+    "server": "ts-node src/server.ts",
+    "generate-schema": "ts-node src/generateSchema.ts"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.3",
+    "@grpc/proto-loader": "^0.8.0",
+    "ajv": "^8.18.0",
+    "protobufjs": "^7.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.15",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.0"
+  }
+}
